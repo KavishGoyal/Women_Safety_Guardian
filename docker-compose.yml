@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:16-alpine-women_safety
+    container_name: women_safety_postgres
+    environment:
+      POSTGRES_USER: women_safety_user
+      POSTGRES_PASSWORD: women_safety_pass
+      POSTGRES_DB: women_safety_db
+    ports:
+      - "5433:5433"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+volumes:
+  postgres_data:
